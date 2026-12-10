@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-142123-ECC7-KimberlingA371279A371280RationalEnumeration",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Start with $g_1=U_1=(1)$. For each $n\\ge 1$, write the cumulative list as $U_n=(x_1,\\ldots,x_m)$. Append all values\n\\[\n\\frac{x_i}{1+x_j}\\qquad (1\\le i,j\\le m)\n\\]\nin increasing order of $i$ and, for each fixed $i$, in increasing order of $j$. Keep only the first occurrence of each rational value in the resulting list. Call the retained list $U_{n+1}$ and its new suffix $g_{n+1}$. Read the generations $g_1,g_2,\\ldots$ in order to obtain $T$. OEIS A371279 and A371280 give the reduced numerators and denominators of the same rows.\n\nThe conjecture is that every rational $r$ with $0<r\\le 1$ occurs exactly once in $T$. Equivalently, for each such $r$ there is exactly one pair of positive integers $(n,k)$ with $1\\le k\\le |g_n|$ such that the $k$th entry of $g_n$ is $r$.",
+          "title": "Kimberling’s rational enumeration conjecture (OEIS A371279 and A371280)",
+          "value": "The conjecture would give each rational in $(0,1]$ a unique generation and position in Kimberling’s enumeration."
+        },
+        "zh": {
+          "statement": "从 $g_1=U_1=(1)$ 开始。对每个 $n\\ge 1$，将累积列表记为 $U_n=(x_1,\\ldots,x_m)$。在其后依次追加所有\n\\[\n\\frac{x_i}{1+x_j}\\qquad (1\\le i,j\\le m)\n\\]\n的值。先按 $i$ 从小到大排列，固定 $i$ 后再按 $j$ 从小到大排列。在所得列表中，每个有理数值只保留第一次出现的位置。把保留后的列表记为 $U_{n+1}$，把新追加的部分记为 $g_{n+1}$。依次读取各代 $g_1,g_2,\\ldots$，得到 $T$。OEIS A371279 与 A371280 分别记录这些行中各分数约分后的分子和分母。\n\n猜想断言，每个满足 $0<r\\le 1$ 的有理数 $r$ 在 $T$ 中恰好出现一次。等价地，对每个这样的 $r$，恰有一对正整数 $(n,k)$ 满足 $1\\le k\\le |g_n|$，且 $g_n$ 的第 $k$ 项等于 $r$。",
+          "title": "Kimberling 的有理数枚举猜想（OEIS A371279 与 A371280）",
+          "value": "若猜想成立，$(0,1]$ 中每个有理数在 Kimberling 的枚举中都有唯一的代号和行内位置。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Clark Kimberling"
+        ],
+        "locator": "OEIS A371279, COMMENTS, second paragraph, “Conjecture: every rational number in the interval (0,1] occurs exactly once in T.” The first paragraph specifies the ordered update.",
+        "path": "README.md",
+        "prior_credit": "Clark Kimberling poses the conjecture in OEIS A371279. Peter J. C. Moses is credited for the Mathematica code in the entry. The TrureTuring contributors prove the full occurrence claim in the cited fixed Lean declaration.",
+        "revision": "5b87fb44ce767735404c00baf943c68e5e847efa",
+        "sha256": "590b0d24bc9950b13546cc88d33fa87b69b062a85e9bfc2343efb23493a3b4e2"
+      },
+      "state": "preparing",
+      "target_digest": "10a12b92abddf1e72ed925b51552240a58988912f57b8a7f74494da74a0557ff"
+    }
+  }
 }
