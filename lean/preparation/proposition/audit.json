@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "generation 0 is empty and excluded from valid positions. The cumulative base index zero represents source round one.",
+      "clause": "seed",
+      "conclusion": "Both the first cumulative list and the first visible generation agree with the singleton seed in COMMENTS.",
+      "definitions": "cumulative 0 represents U_1. The seed block is block 0 and generation 1 reads block 0. Successor cases follow the append recurrence.",
+      "dependencies": "The successor branches depend on nextList and freshTail, both defined in the frozen target.",
+      "hypotheses": "The construction starts with the exact rational one. All source generation indices are positive integers.",
+      "nonvacuity": "The singleton seed gives an actual first position and makes the first pair list nonempty.",
+      "quantifiers": "The first generation is fixed. Every positive subsequent round uses the entire previously retained cumulative list.",
+      "scope_and_credit": "The seed and accumulation are specified by Kimberling in COMMENTS paragraph one and illustrated at OEIS HTML lines 250–268.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The diagonal is included, including the sole ordered pair of the first stage. Its quotient is one half.",
+      "clause": "ordered-pairs",
+      "conclusion": "The resulting quotient list has exactly the source order before the first-retention step.",
+      "definitions": "pairList uses List.flatMap over x followed by List.map over y. The expression x / (1 + y) preserves the numerator and denominator roles.",
+      "dependencies": "The list traversal and rational arithmetic come from Mathlib. The positive inputs keep 1 + y positive, starting from the seed.",
+      "hypotheses": "Both entries come from the same cumulative list of exact rationals. The loop includes every allowed ordered pair.",
+      "nonvacuity": "The seed gives x = y = 1, so the ordered pair operation actually produces the first new value one half.",
+      "quantifiers": "For every entry of U_n in outer list order, the inner traversal visits every entry of the same U_n in order.",
+      "scope_and_credit": "The order and operation are Kimberling’s COMMENTS rule, also encoded by the Tuples and Map in Moses’s displayed Mathematica code.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A quotient equal to an older value adds nothing. A value repeated within the new quotient list contributes its earliest occurrence.",
+      "clause": "first-retention",
+      "conclusion": "The resulting cumulative list keeps the initial occurrence of each quotient and the preceding entries in their original order.",
+      "definitions": "freshTail filters old entries, then firstRetentionAux uses a seen-value list. nextList appends the fresh suffix.",
+      "dependencies": "The matching upstream first conjunct records the literal concatenation and eraseDups identity for cumulative lists.",
+      "hypotheses": "Retention is by exact rational equality. The seed has distinct entries, and each fresh suffix preserves distinctness of the cumulative list.",
+      "nonvacuity": "The seed yields the new value one half. In the next update the repeated older one half stays at its existing position.",
+      "quantifiers": "At each stage, candidates already in the cumulative list are filtered out and every remaining value is scanned in order.",
+      "scope_and_credit": "The exclusion rule is in Kimberling’s COMMENTS paragraph one. The Mathematica DeleteDuplicates on Join confirms the first-retention reading.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The seed begins the ordered reading. An empty row, if present, would contribute zero positions by the length bound.",
+      "clause": "generation-order",
+      "conclusion": "Each pair indexes one position of the ordered reading of the generations. Counting equal entries through these pairs gives the occurrence count in T.",
+      "definitions": "generation shifts the internal block index by one. Occurs reads the value at the specified location in that ordered block.",
+      "dependencies": "The frozen goal uses generation and the list lookup. The upstream prefix and flat-index bridges identify this same reading.",
+      "hypotheses": "The row and column are positive natural numbers and the column is bounded by the length of its own row.",
+      "nonvacuity": "The first row contains one actual position. Arbitrarily large available prefixes are separately stated by the upstream theorem.",
+      "quantifiers": "The rows range over all positive generation numbers. Within each row the indices range over all valid positive positions.",
+      "scope_and_credit": "Kimberling’s original T is specified by the ordered union and successive generations. The formal flat-index bridges are credited to TrureTuring.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Using the sole seed entry in both positions gives one half. The denominator is positive in this case and throughout the construction.",
+      "clause": "rational-arithmetic-and-diagonal",
+      "conclusion": "The update includes diagonal quotients and computes the arithmetic in the same rational domain as the OEIS fractions.",
+      "definitions": "The list element type is ℚ and the nested list traversal carries out exact rational division. The separate retention step uses exact membership.",
+      "dependencies": "Mathlib supplies rational arithmetic and decidable membership. The upstream interval conjunct records the positivity of cumulative entries.",
+      "hypotheses": "The source starts from positive one and every candidate divides a positive numerator by one plus a positive entry.",
+      "nonvacuity": "The first iteration requires the diagonal pair and creates the second generation shown by the original example.",
+      "quantifiers": "For every cumulative list, the full traversal pairs each rational entry with every rational entry including itself.",
+      "scope_and_credit": "The diagonal follows directly from the independent index ranges in Kimberling’s COMMENTS and the full tuple list in Moses’s code.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "One is included, zero is excluded and invalid positions fail the predicate. The positive and in-range constraints preserve the first and last positions.",
+      "clause": "universal-exactly-once",
+      "conclusion": "The goal asserts existence and uniqueness of the same valid pair for each eligible rational, in the affirmative direction of the conjecture.",
+      "definitions": "Occurs combines positivity of both indices, a row-length bound and equality to some r after conversion to a zero-based list index.",
+      "dependencies": "The target depends on its declared generation and Occurs definitions. Expanding those definitions matches the fourth conjunct of the fixed upstream result.",
+      "hypotheses": "The hypotheses 0 < r and r ≤ 1 encode the original half-open interval. The position constraints belong to the existential predicate.",
+      "nonvacuity": "The rational one and the pair (1,1) exhibit an eligible case and a genuine source position. The universal claim also covers all other rationals in the interval.",
+      "quantifiers": "Lean quantifies over every rational, and ExistsUnique ranges over the full natural-number pair. The statement has no finite cutoff.",
+      "scope_and_credit": "Clark Kimberling states this single conjecture in COMMENTS paragraph two. The formal proof is the fourth conjunct of the cited TrureTuring result.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "7da869865375f4b7bbd9a48970e1c8b3c17287815999a6276b7a6329cb2472a5",
+  "repository": "lean4human/L4H-20261210-142123-ECC7-KimberlingA371279A371280RationalEnumeration",
+  "reviewer_operation": "site-review-v36Q9bEONg0ZXushTPctKalzvDVMDY7Z3MZ85meU97E",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I checked the full fixed A371279 entry. COMMENTS paragraph one fixes the seed, all ordered pairs, the first-occurrence rule and the cumulative update. EXAMPLE identifies the successive generations and the Mathematica code confirms the update and the common numerator and denominator coordinates. COMMENTS paragraph two gives one conjecture combining coverage and uniqueness in (0,1]. The frozen README and Lean reconstruct every mathematical condition for that conjecture. The finite data, examples and companion coordinate arrays describe the same construction.",
+  "source_digest": "590b0d24bc9950b13546cc88d33fa87b69b062a85e9bfc2343efb23493a3b4e2",
+  "target_id": "proposition"
+}

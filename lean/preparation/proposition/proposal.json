@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Start with $g_1=U_1=(1)$. For each $n\\ge 1$, write the cumulative list as $U_n=(x_1,\\ldots,x_m)$.",
+      "id": "seed",
+      "lean_fragment": "def KimberlingRationalEnumeration.cumulative : ℕ → List ℚ\n  | 0 => [1]\n  | n + 1 => KimberlingRationalEnumeration.nextList (KimberlingRationalEnumeration.cumulative n)\n\ndef KimberlingRationalEnumeration.block : ℕ → List ℚ\n  | 0 => [1]\n  | n + 1 => KimberlingRationalEnumeration.freshTail (KimberlingRationalEnumeration.cumulative n)\n\ndef KimberlingRationalEnumeration.generation : ℕ → List ℚ\n  | 0 => []\n  | n + 1 => KimberlingRationalEnumeration.block n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each $n\\ge 1$, write the cumulative list as $U_n=(x_1,\\ldots,x_m)$. Append all values\n\\[\n\\frac{x_i}{1+x_j}\\qquad (1\\le i,j\\le m)\n\\]\nin increasing order of $i$ and, for each fixed $i$, in increasing order of $j$.",
+      "id": "ordered-pairs",
+      "lean_fragment": "def KimberlingRationalEnumeration.pairList (xs : List ℚ) : List ℚ :=\n  xs.flatMap (fun x => xs.map (fun y => x / (1 + y)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Keep only the first occurrence of each rational value in the resulting list. Call the retained list $U_{n+1}$ and its new suffix $g_{n+1}$.",
+      "id": "first-retention",
+      "lean_fragment": "def KimberlingRationalEnumeration.firstRetentionAux : List ℚ → List ℚ → List ℚ\n  | _, [] => []\n  | seen, x :: xs =>\n      if x ∈ seen then KimberlingRationalEnumeration.firstRetentionAux seen xs\n      else x :: KimberlingRationalEnumeration.firstRetentionAux (x :: seen) xs\n\ndef KimberlingRationalEnumeration.firstRetention (xs : List ℚ) : List ℚ := KimberlingRationalEnumeration.firstRetentionAux [] xs\n\ndef KimberlingRationalEnumeration.pairList (xs : List ℚ) : List ℚ :=\n  xs.flatMap (fun x => xs.map (fun y => x / (1 + y)))\n\ndef KimberlingRationalEnumeration.freshTail (xs : List ℚ) : List ℚ :=\n  KimberlingRationalEnumeration.firstRetention ((KimberlingRationalEnumeration.pairList xs).filter (fun z => z ∉ xs))\n\ndef KimberlingRationalEnumeration.nextList (xs : List ℚ) : List ℚ := xs ++ KimberlingRationalEnumeration.freshTail xs\n\ndef KimberlingRationalEnumeration.cumulative : ℕ → List ℚ\n  | 0 => [1]\n  | n + 1 => KimberlingRationalEnumeration.nextList (KimberlingRationalEnumeration.cumulative n)\n\ndef KimberlingRationalEnumeration.block : ℕ → List ℚ\n  | 0 => [1]\n  | n + 1 => KimberlingRationalEnumeration.freshTail (KimberlingRationalEnumeration.cumulative n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Read the generations $g_1,g_2,\\ldots$ in order to obtain $T$.",
+      "id": "generation-order",
+      "lean_fragment": "def KimberlingRationalEnumeration.block : ℕ → List ℚ\n  | 0 => [1]\n  | n + 1 => KimberlingRationalEnumeration.freshTail (KimberlingRationalEnumeration.cumulative n)\n\ndef KimberlingRationalEnumeration.generation : ℕ → List ℚ\n  | 0 => []\n  | n + 1 => KimberlingRationalEnumeration.block n\n\ndef KimberlingRationalEnumeration.Occurs (r : ℚ) (position : ℕ × ℕ) : Prop :=\n  0 < position.1 ∧ 0 < position.2 ∧\n  position.2 ≤ (KimberlingRationalEnumeration.generation position.1).length ∧\n  (KimberlingRationalEnumeration.generation position.1)[position.2 - 1]? = some r\n\n/-- Kimberling’s conjecture in OEIS A371279, Comments. -/\ndef wishpool_target_prop : Prop :=\n  ∀ r : ℚ, 0 < r → r ≤ 1 →\n    ∃! position : ℕ × ℕ, KimberlingRationalEnumeration.Occurs r position",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "All operations and equality are over the exact rationals. The ordered pairs include $i=j$.",
+      "id": "rational-arithmetic-and-diagonal",
+      "lean_fragment": "def KimberlingRationalEnumeration.pairList (xs : List ℚ) : List ℚ :=\n  xs.flatMap (fun x => xs.map (fun y => x / (1 + y)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The conjecture is that every rational $r$ with $0<r\\le 1$ occurs exactly once in $T$. Equivalently, for each such $r$ there is exactly one pair of positive integers $(n,k)$ with $1\\le k\\le |g_n|$ such that the $k$th entry of $g_n$ is $r$.",
+      "id": "universal-exactly-once",
+      "lean_fragment": "def KimberlingRationalEnumeration.Occurs (r : ℚ) (position : ℕ × ℕ) : Prop :=\n  0 < position.1 ∧ 0 < position.2 ∧\n  position.2 ≤ (KimberlingRationalEnumeration.generation position.1).length ∧\n  (KimberlingRationalEnumeration.generation position.1)[position.2 - 1]? = some r\n\n/-- Kimberling’s conjecture in OEIS A371279, Comments. -/\ndef wishpool_target_prop : Prop :=\n  ∀ r : ℚ, 0 < r → r ≤ 1 →\n    ∃! position : ℕ × ℕ, KimberlingRationalEnumeration.Occurs r position",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-5b87fb44ce767735404c00baf943c68e5e847efa",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target encodes the cumulative first-retention update and states the complete existence and uniqueness claim using positive generation and row indices. The fixed upstream theorem supplies a proof of this proposition.",
+      "credit": "Clark Kimberling poses the conjecture in A371279. The AUTHOR field is dated March 18, 2024. The entry credits Peter J. C. Moses for the Mathematica code dated March 16, 2024. The cited TrureTuring contributors supply the formal proof.",
+      "motivation": "Kimberling’s ordered rational operation generates rows whose reduced numerators and denominators give the two OEIS arrays. The conjecture assigns each rational in the specified interval one generation and one position within that generation.",
+      "statement": "Start with $g_1=U_1=(1)$. For each $n\\ge 1$, write the cumulative list as $U_n=(x_1,\\ldots,x_m)$. Append all values\n\\[\n\\frac{x_i}{1+x_j}\\qquad (1\\le i,j\\le m)\n\\]\nin increasing order of $i$ and, for each fixed $i$, in increasing order of $j$. Keep only the first occurrence of each rational value in the resulting list. Call the retained list $U_{n+1}$ and its new suffix $g_{n+1}$. Read the generations $g_1,g_2,\\ldots$ in order to obtain $T$. OEIS A371279 and A371280 give the reduced numerators and denominators of the same rows.\n\nThe conjecture is that every rational $r$ with $0<r\\le 1$ occurs exactly once in $T$. Equivalently, for each such $r$ there is exactly one pair of positive integers $(n,k)$ with $1\\le k\\le |g_n|$ such that the $k$th entry of $g_n$ is $r$.",
+      "title": "Kimberling’s rational enumeration conjecture (OEIS A371279 and A371280)"
+    },
+    "zh": {
+      "contribution": "冻结目标用首次保留规则定义累积列表，以正整数代号和行内位置表述完整的存在唯一性。固定的上游定理给出该命题的证明。",
+      "credit": "Clark Kimberling 在 OEIS A371279 提出猜想，条目署名日期为 2024 年 3 月 18 日。条目将 3 月 16 日的 Mathematica 程序归功于 Peter J. C. Moses。固定的 Lean 证明归于所引 TrureTuring 贡献者。",
+      "motivation": "Kimberling 的有序有理数运算生成逐代列表，其约分后的分子和分母构成两个 OEIS 阵列。猜想为指定区间内的每个有理数赋予唯一代号和行内位置。",
+      "statement": "从 $g_1=U_1=(1)$ 开始。对每个 $n\\ge 1$，将累积列表记为 $U_n=(x_1,\\ldots,x_m)$。在其后依次追加所有\n\\[\n\\frac{x_i}{1+x_j}\\qquad (1\\le i,j\\le m)\n\\]\n的值。先按 $i$ 从小到大排列，固定 $i$ 后再按 $j$ 从小到大排列。在所得列表中，每个有理数值只保留第一次出现的位置。把保留后的列表记为 $U_{n+1}$，把新追加的部分记为 $g_{n+1}$。依次读取各代 $g_1,g_2,\\ldots$，得到 $T$。OEIS A371279 与 A371280 分别记录这些行中各分数约分后的分子和分母。\n\n猜想断言，每个满足 $0<r\\le 1$ 的有理数 $r$ 在 $T$ 中恰好出现一次。等价地，对每个这样的 $r$，恰有一对正整数 $(n,k)$ 满足 $1\\le k\\le |g_n|$，且 $g_n$ 的第 $k$ 项等于 $r$。",
+      "title": "Kimberling 的有理数枚举猜想（OEIS A371279 与 A371280）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-142123-ECC7-KimberlingA371279A371280RationalEnumeration",
+  "review_scope": {
+    "boundary_cases": "The seed realizes one at generation one and position one. Zero is excluded by the input inequality. Zero generation and position and out-of-range positions are excluded by Occurs. Diagonal pairs are included at every stage.",
+    "correspondence": {
+      "conclusion": "For every eligible rational there exists exactly one pair of positive natural indices for which the within-generation position is in bounds and its entry equals that rational.",
+      "correspondence": "Lean represents U_n by cumulative (n−1) for n positive and g_n by generation n. Occurs uses a one-based position and converts to a zero-based optional lookup by subtracting one. The goal binds each rational and asserts unique existence of the full pair.",
+      "definitions": "The cumulative list appends the first appearance of each fresh quotient from the full ordered pair list. Each generation after the seed is the newly appended suffix. T reads successive generations in order.",
+      "hypotheses": "Rational arithmetic and exact rational equality apply throughout. Each stage is positive, both pair indices run independently over the full cumulative list, and the quantified rational is strictly positive and at most one.",
+      "reviewer": "site-review-v36Q9bEONg0ZXushTPctKalzvDVMDY7Z3MZ85meU97E",
+      "scope": "The submission registers the universal conjecture in the second COMMENTS paragraph. A371279 and A371280 are coordinate arrays of one enumeration. The original finite examples and the later upstream bridge statements establish context for the target.",
+      "source_statement": "OEIS A371279 COMMENTS paragraph one specifies the ordered cumulative update from g(1) = (1). Paragraph two asks for exactly one occurrence in T of every rational in (0,1]."
+    },
+    "dependencies": "The update, seed, generation and occurrence predicates are fully defined in the frozen Target.lean using Mathlib. The fixed TrureTuring statement is used separately in the proof candidate.",
+    "domains": "The list entries and quotients are elements of ℚ. The two position coordinates are natural numbers restricted to positive valid positions. The input interval is open at zero and closed at one.",
+    "nonvacuity": "The rational one satisfies both hypotheses and has an explicit valid seed position. Every stage is seeded by the preceding cumulative list. The original conjecture still requires existence and uniqueness for every eligible rational.",
+    "preparer": "site-publication-5b87fb44ce767735404c00baf943c68e5e847efa",
+    "reviewer": "site-review-v36Q9bEONg0ZXushTPctKalzvDVMDY7Z3MZ85meU97E",
+    "source_sha256": "590b0d24bc9950b13546cc88d33fa87b69b062a85e9bfc2343efb23493a3b4e2",
+    "target_digest": "10a12b92abddf1e72ed925b51552240a58988912f57b8a7f74494da74a0557ff"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Clark Kimberling"
+    ],
+    "locator": "OEIS A371279, COMMENTS, second paragraph, “Conjecture: every rational number in the interval (0,1] occurs exactly once in T.” The first paragraph specifies the ordered update.",
+    "path": "README.md",
+    "prior_credit": "Clark Kimberling poses the conjecture in OEIS A371279. Peter J. C. Moses is credited for the Mathematica code in the entry. The TrureTuring contributors prove the full occurrence claim in the cited fixed Lean declaration.",
+    "revision": "5b87fb44ce767735404c00baf943c68e5e847efa",
+    "sha256": "590b0d24bc9950b13546cc88d33fa87b69b062a85e9bfc2343efb23493a3b4e2"
+  },
+  "source_digest": "590b0d24bc9950b13546cc88d33fa87b69b062a85e9bfc2343efb23493a3b4e2",
+  "sources": {
+    "README.md": {
+      "sha256": "590b0d24bc9950b13546cc88d33fa87b69b062a85e9bfc2343efb23493a3b4e2"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef KimberlingRationalEnumeration.firstRetentionAux : List ℚ → List ℚ → List ℚ\n  | _, [] => []\n  | seen, x :: xs =>\n      if x ∈ seen then KimberlingRationalEnumeration.firstRetentionAux seen xs\n      else x :: KimberlingRationalEnumeration.firstRetentionAux (x :: seen) xs\n\ndef KimberlingRationalEnumeration.firstRetention (xs : List ℚ) : List ℚ := KimberlingRationalEnumeration.firstRetentionAux [] xs\n\ndef KimberlingRationalEnumeration.pairList (xs : List ℚ) : List ℚ :=\n  xs.flatMap (fun x => xs.map (fun y => x / (1 + y)))\n\ndef KimberlingRationalEnumeration.freshTail (xs : List ℚ) : List ℚ :=\n  KimberlingRationalEnumeration.firstRetention ((KimberlingRationalEnumeration.pairList xs).filter (fun z => z ∉ xs))\n\ndef KimberlingRationalEnumeration.nextList (xs : List ℚ) : List ℚ := xs ++ KimberlingRationalEnumeration.freshTail xs\n\ndef KimberlingRationalEnumeration.cumulative : ℕ → List ℚ\n  | 0 => [1]\n  | n + 1 => KimberlingRationalEnumeration.nextList (KimberlingRationalEnumeration.cumulative n)\n\ndef KimberlingRationalEnumeration.block : ℕ → List ℚ\n  | 0 => [1]\n  | n + 1 => KimberlingRationalEnumeration.freshTail (KimberlingRationalEnumeration.cumulative n)\n\ndef KimberlingRationalEnumeration.generation : ℕ → List ℚ\n  | 0 => []\n  | n + 1 => KimberlingRationalEnumeration.block n\n\ndef KimberlingRationalEnumeration.Occurs (r : ℚ) (position : ℕ × ℕ) : Prop :=\n  0 < position.1 ∧ 0 < position.2 ∧\n  position.2 ≤ (KimberlingRationalEnumeration.generation position.1).length ∧\n  (KimberlingRationalEnumeration.generation position.1)[position.2 - 1]? = some r\n\n/-- Kimberling’s conjecture in OEIS A371279, Comments. -/\ndef wishpool_target_prop : Prop :=\n  ∀ r : ℚ, 0 < r → r ≤ 1 →\n    ∃! position : ℕ × ℕ, KimberlingRationalEnumeration.Occurs r position\n",
+    "state": "preparing",
+    "target_digest": "10a12b92abddf1e72ed925b51552240a58988912f57b8a7f74494da74a0557ff"
+  },
+  "target_id": "proposition"
+}
