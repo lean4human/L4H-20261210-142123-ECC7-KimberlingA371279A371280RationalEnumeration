@@ -24,6 +24,30 @@
           "value": "若猜想成立，$(0,1]$ 中每个有理数在 Kimberling 的枚举中都有唯一的代号和行内位置。"
         }
       },
+      "review": {
+        "boundary_cases": "The seed realizes one at generation one and position one. Zero is excluded by the input inequality. Zero generation and position and out-of-range positions are excluded by Occurs. Diagonal pairs are included at every stage.",
+        "correspondence": {
+          "conclusion": "For every eligible rational there exists exactly one pair of positive natural indices for which the within-generation position is in bounds and its entry equals that rational.",
+          "correspondence": "Lean represents U_n by cumulative (n−1) for n positive and g_n by generation n. Occurs uses a one-based position and converts to a zero-based optional lookup by subtracting one. The goal binds each rational and asserts unique existence of the full pair.",
+          "definitions": "The cumulative list appends the first appearance of each fresh quotient from the full ordered pair list. Each generation after the seed is the newly appended suffix. T reads successive generations in order.",
+          "hypotheses": "Rational arithmetic and exact rational equality apply throughout. Each stage is positive, both pair indices run independently over the full cumulative list, and the quantified rational is strictly positive and at most one.",
+          "reviewer": "site-review-v36Q9bEONg0ZXushTPctKalzvDVMDY7Z3MZ85meU97E",
+          "scope": "The submission registers the universal conjecture in the second COMMENTS paragraph. A371279 and A371280 are coordinate arrays of one enumeration. The original finite examples and the later upstream bridge statements establish context for the target.",
+          "source_statement": "OEIS A371279 COMMENTS paragraph one specifies the ordered cumulative update from g(1) = (1). Paragraph two asks for exactly one occurrence in T of every rational in (0,1]."
+        },
+        "dependencies": "The update, seed, generation and occurrence predicates are fully defined in the frozen Target.lean using Mathlib. The fixed TrureTuring statement is used separately in the proof candidate.",
+        "domains": "The list entries and quotients are elements of ℚ. The two position coordinates are natural numbers restricted to positive valid positions. The input interval is open at zero and closed at one.",
+        "evidence": {
+          "audit_sha256": "08d20e3862cb9973ee44da16304b1f91eebf804a2ba927f2bd5d9716432d384c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "7da869865375f4b7bbd9a48970e1c8b3c17287815999a6276b7a6329cb2472a5"
+        },
+        "nonvacuity": "The rational one satisfies both hypotheses and has an explicit valid seed position. Every stage is seeded by the preceding cumulative list. The original conjecture still requires existence and uniqueness for every eligible rational.",
+        "preparer": "site-publication-5b87fb44ce767735404c00baf943c68e5e847efa",
+        "reviewer": "site-review-v36Q9bEONg0ZXushTPctKalzvDVMDY7Z3MZ85meU97E",
+        "source_sha256": "590b0d24bc9950b13546cc88d33fa87b69b062a85e9bfc2343efb23493a3b4e2",
+        "target_digest": "10a12b92abddf1e72ed925b51552240a58988912f57b8a7f74494da74a0557ff"
+      },
       "source": {
         "authors": [
           "Clark Kimberling"
@@ -34,7 +58,7 @@
         "revision": "5b87fb44ce767735404c00baf943c68e5e847efa",
         "sha256": "590b0d24bc9950b13546cc88d33fa87b69b062a85e9bfc2343efb23493a3b4e2"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "10a12b92abddf1e72ed925b51552240a58988912f57b8a7f74494da74a0557ff"
     }
   }
